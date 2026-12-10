@@ -26,8 +26,8 @@ const nav = docNavs['attestree'];
   <h3>Ingest gate</h3>
   <p>
     Every version passes the gate before it enters the catalog: winget, Chocolatey and Scoop today.
-    Chocolatey and Scoop are tested with the manager’s own install, need a Hyper-V detonation host,
-    and their upstream reads stay off until an operator allows that egress. Your own apps take the same path: prefixes, their private sources and CI pipelines are managed in
+    Chocolatey and Scoop are tested with the manager’s own install, on a Hyper-V detonation host when
+    that install needs the network, and their upstream reads stay off until an operator allows that egress. Your own apps take the same path: prefixes, their private sources and CI pipelines are managed in
     the console, installers arrive by upload or from a pipeline that signs in with its own OIDC token,
     are attested like any other version, and endpoints on agent 0.252.0 or later install them. Cached MSIs with
     generated MST transforms, npm and pip are on the roadmap.
@@ -79,7 +79,8 @@ const nav = docNavs['attestree'];
     An opt-in <strong>unattended update pipeline</strong> ingests, detonates and promotes new versions
     ring by ring, for winget and for subscribed Chocolatey and Scoop apps. It halts into a review
     queue when a publisher’s signing certificate changes or an installer arrives unsigned. Rollback
-    proposals for bad CVE and slow-burn signals ship off; when on, an operator confirms each one.
+    proposals for bad CVE, slow-burn and install-failure signals ship off; an operator confirms each
+    one, and a standard installation cannot switch confirming on yet.
   </p>
 
   <h3>Fleet inventory and CVE index</h3>
@@ -100,7 +101,7 @@ const nav = docNavs['attestree'];
       <tr><td><strong>Endpoint agent</strong></td><td>.NET, self-updating through the same rings; dials out only, and signs its own audit spans with its enrolled key, in the TPM where the machine has a usable one</td></tr>
       <tr><td><strong>Server</strong></td><td>Linux container with PostgreSQL 18; row-level security and an insert-only audit log bind the platform itself</td></tr>
       <tr><td><strong>Detonation</strong></td><td>A broker on the operator’s Hyper-V or Proxmox host, gRPC over mutual TLS; VM size and concurrency set per broker</td></tr>
-      <tr><td><strong>Formats</strong></td><td>in-toto Statement v1 in DSSE, CycloneDX, ECDSA P-256; an optional Sigstore Rekor entry, off by default</td></tr>
+      <tr><td><strong>Formats</strong></td><td>in-toto Statement v1 in DSSE, CycloneDX, ECDSA P-256</td></tr>
       <tr><td><strong>Release signing</strong></td><td>cosign-signed images; Authenticode-signed agent and broker MSIs</td></tr>
     </tbody>
   </table>
@@ -128,8 +129,8 @@ const nav = docNavs['attestree'];
       <tr><td><strong>Hosting</strong></td><td>Cloudflare Pages, with a preview deploy per pull request</td></tr>
       <tr><td><strong>Demo</strong></td><td>A clickable, read-only copy of the running console with a guided tour, captured from the Community Edition against a seeded test fleet</td></tr>
       <tr><td><strong>Changelog</strong></td><td>One public changelog for every release, mirrored to the Community Edition repository</td></tr>
-      <tr><td><strong>Trust</strong></td><td>A trust page that links every promise to the reference doc behind it, each doc ending with what Attestree does not do</td></tr>
-      <tr><td><strong>Specifications</strong></td><td>The predicates of the signed statements published as versioned specs: detonation attestation, evidence bundle, inventory and the golden-image build</td></tr>
+      <tr><td><strong>Trust</strong></td><td>A trust page that links every promise to the reference doc behind it, each doc opening with what Attestree does not do</td></tr>
+      <tr><td><strong>Specifications</strong></td><td>The predicates of the signed statements published as versioned specs: detonation attestation, evidence bundle, fleet inventory, endpoint snapshot, CVE exposure snapshot and the golden-image build</td></tr>
       <tr><td><strong>Waitlist</strong></td><td>A same-origin Cloudflare Pages Function backed by D1 in an EU jurisdiction, with Turnstile verification</td></tr>
       <tr><td><strong>Build security</strong></td><td>SHA-pinned actions, a least-privilege token, a committed lockfile, Dependabot, an <code>npm audit</code> gate and <code>security.txt</code></td></tr>
     </tbody>

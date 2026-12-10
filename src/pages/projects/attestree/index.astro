@@ -75,8 +75,9 @@ const projectSchema = JSON.stringify({
       <p>
         Attestree dreht die Reihenfolge um: <em>winget install, aber mit Beleg.</em> Mit einem
         angeschlossenen Detonation-Host (Hyper-V oder Proxmox/KVM) wird jede aufgenommene
-        winget-Version in einer isolierten VM tatsächlich installiert, auf einem Hyper-V-Host auch jede
-        Chocolatey- und Scoop-Version, mit der Installation des jeweiligen Managers. Der reale
+        winget-Version in einer isolierten VM tatsächlich installiert, ebenso jede Chocolatey- und
+        Scoop-Version, mit der Installation des jeweiligen Managers (auf einem Hyper-V-Host, wenn diese
+        Installation das Netz braucht). Der reale
         Fussabdruck auf Dateisystem und Registry wird aufgezeichnet, nicht aus dem Manifest abgeleitet. Syft erzeugt
         eine CycloneDX-SBOM dessen, was der Installer auf die Platte gelegt hat, und die Plattform
         signiert ein in-toto-Statement über den SHA-256 des Installers, das sich offline verifizieren
@@ -94,7 +95,9 @@ const projectSchema = JSON.stringify({
       <p>
         Attestree ersetzt das Drittanbieter-Tool fürs App-Patching und steht neben dem
         Gerätemanagement: Intune, ConfigMgr oder ein RMM behalten Windows Update, Treiber,
-        Geräteeinstellungen, Compliance und Enrollment, und zwischen beiden wird nichts übergeben.
+        Geräteeinstellungen, Compliance und Enrollment. Intune kann den attestierten Patch-Stand von
+        Attestree als Custom-Compliance-Signal lesen, sodass ein Gerät mit veralteten Apps als nicht
+        konform gilt.
       </p>
     </section>
 
@@ -118,9 +121,9 @@ const projectSchema = JSON.stringify({
         CycloneDX-SBOM. Das Ergebnis wird als in-toto-Statement in einem DSSE-Umschlag mit dem eigenen
         Schlüssel des Deployments signiert (ECDSA P-256). Es hält fest, was das Deployment beobachtet
         hat; SLSA-Build-Provenance ist es nicht, weil Attestree den Installer des Herstellers nicht
-        baut. winget, Chocolatey und Scoop werden heute attestiert; Chocolatey und Scoop brauchen einen
-        Hyper-V-Detonation-Host, und ihre Upstream-Abrufe bleiben aus, bis ein Operator diesen Egress
-        freigibt. Eigene Apps gehen denselben Weg: Präfixe, ihre privaten Quellen und CI-Pipelines werden in der Konsole
+        baut. winget, Chocolatey und Scoop werden heute attestiert; ein Chocolatey- oder Scoop-Paket,
+        dessen Installation das Netz braucht, wird auf einem Hyper-V-Detonation-Host getestet, und die
+        Upstream-Abrufe beider Manager bleiben aus, bis ein Operator diesen Egress freigibt. Eigene Apps gehen denselben Weg: Präfixe, ihre privaten Quellen und CI-Pipelines werden in der Konsole
         verwaltet, Installer kommen per Upload oder aus einer Pipeline mit eigenem OIDC-Token, werden
         wie jede andere Version attestiert, und Endpunkte ab Agent 0.252.0 installieren sie. Zwischengespeicherte
         MSIs mit generierten MST-Transforms, npm und pip stehen auf der Roadmap.
@@ -149,7 +152,7 @@ const projectSchema = JSON.stringify({
         <li><strong>.NET</strong>: Linux-Container als Control Plane; Native-AOT-Installer-Shim und ein selbstaktualisierender Endpoint-Agent, ausgerollt über dieselben Rings</li>
         <li><strong>PostgreSQL und Docker</strong>: ein Server-Image mit Postgres; die Community Edition läuft auf Docker Compose ohne Cloud-Abhängigkeit</li>
         <li><strong>Detonation-Hosts</strong>: Hyper-V oder Proxmox/KVM, mit einem Golden Image, das der Betreiber aus dem eigenen ISO baut; der Broker wählt über gegenseitiges TLS hinaus, VM-Grösse und Parallelität werden pro Broker eingestellt</li>
-        <li><strong>Offene Formate und Signaturen</strong>: in-toto Statement v1 in DSSE, CycloneDX (Syft), ein optionaler Sigstore-Rekor-Eintrag; cosign-signierte Images und Authenticode-signierte MSIs</li>
+        <li><strong>Offene Formate und Signaturen</strong>: in-toto Statement v1 in DSSE, CycloneDX (Syft); cosign-signierte Images und Authenticode-signierte MSIs</li>
         <li><strong>Flotten-CVE-Index</strong>: selbst gehostet, gleicht beobachtetes Inventar mit cvelistV5 und CISA KEV ab, mit Offline-Bundle für Air-Gapped-Hosts</li>
       </ul>
     </section>
