@@ -75,8 +75,8 @@ const projectSchema = JSON.stringify({
       <p>
         Attestree reverses the order: <em>winget install, with a receipt.</em> With a detonation host
         attached (Hyper-V or Proxmox/KVM), each winget version you ingest is installed for real in an
-        isolated VM; on a Hyper-V host each Chocolatey and Scoop version too, with the manager’s own
-        install. Its actual filesystem and registry footprint is captured, not inferred from a
+        isolated VM; each Chocolatey and Scoop version too, with the manager’s own install (on a
+        Hyper-V host when that install needs the network). Its actual filesystem and registry footprint is captured, not inferred from a
         manifest. Syft builds a CycloneDX SBOM of what the installer put on disk, and the platform
         signs an in-toto statement about the installer’s SHA-256 that can be verified offline. Only
         then is the version promoted to a ring.
@@ -91,7 +91,8 @@ const projectSchema = JSON.stringify({
       <p>
         Attestree replaces the third-party app-patching tool and sits beside the device manager:
         Intune, ConfigMgr or an RMM keep Windows Update, drivers, device settings, compliance and
-        enrollment, and nothing is handed between the two.
+        enrollment. Intune can read Attestree’s attested patch state as a custom compliance signal,
+        so a device whose apps are behind reads non-compliant.
       </p>
     </section>
 
@@ -113,9 +114,9 @@ const projectSchema = JSON.stringify({
         publisher-continuity checks, sandboxed detonation and an observed CycloneDX SBOM. The result is
         signed as an in-toto statement in a DSSE envelope (ECDSA P-256) with the deployment’s own key.
         It records what the deployment observed; it is not SLSA build provenance, because Attestree
-        does not build the vendor’s installer. winget, Chocolatey and Scoop are attested today;
-        Chocolatey and Scoop need a Hyper-V detonation host, and their upstream reads stay off until an
-        operator allows that egress. Your own apps take the same path: prefixes, their private sources and CI pipelines are managed in
+        does not build the vendor’s installer. winget, Chocolatey and Scoop are attested today; a
+        Chocolatey or Scoop package whose install needs the network is tested on a Hyper-V detonation
+        host, and upstream reads for both managers stay off until an operator allows that egress. Your own apps take the same path: prefixes, their private sources and CI pipelines are managed in
         the console, installers arrive by upload or from a pipeline that signs in with its own OIDC token,
         are attested like any other version, and endpoints on agent 0.252.0 or later install them. Cached MSIs with
         generated MST transforms, npm and pip are on the roadmap.
@@ -143,7 +144,7 @@ const projectSchema = JSON.stringify({
         <li><strong>.NET</strong>: a Linux container as the control plane; a Native AOT installer shim and a self-updating endpoint agent, rolled out through the same rings</li>
         <li><strong>PostgreSQL and Docker</strong>: one server image with Postgres; the Community Edition runs on Docker Compose with no cloud dependency</li>
         <li><strong>Detonation hosts</strong>: Hyper-V or Proxmox/KVM, with a golden image the operator builds from their own ISO; the broker dials out over mutual TLS, and VM size and concurrency are set per broker</li>
-        <li><strong>Open formats and signatures</strong>: in-toto Statement v1 in DSSE, CycloneDX (Syft), an optional Sigstore Rekor entry; cosign-signed images and Authenticode-signed MSIs</li>
+        <li><strong>Open formats and signatures</strong>: in-toto Statement v1 in DSSE, CycloneDX (Syft); cosign-signed images and Authenticode-signed MSIs</li>
         <li><strong>Fleet CVE index</strong>: self-hosted, matching observed inventory against cvelistV5 and CISA KEV, with an offline bundle for air-gapped hosts</li>
       </ul>
     </section>

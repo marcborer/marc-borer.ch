@@ -24,7 +24,7 @@ The admit/reject decision is reproducible and reviewable: every verdict links ba
 Admission is not a side effect; it produces evidence.
 
 - **Signed in-toto statement**: every attested version gets an in-toto Statement v1 in a DSSE envelope, signed with ECDSA P-256 by the deployment's own key and stored with its SBOMs. It records what the deployment observed; it is not SLSA build provenance, because Attestree does not build the vendor's installer.
-- **Native, not wrapped**: signing, SBOM generation, and policy are built in. No external cosign wrapper, separate SBOM tool, or admission controller is needed. A Sigstore Rekor transparency-log entry per statement is optional and off by default.
+- **Native, not wrapped**: signing, SBOM generation, and policy are built in. No external cosign wrapper, separate SBOM tool, or admission controller is needed.
 - **Independently verifiable**: an auditor verifies a receipt with one CLI call or a short script, without trusting the deploying party.
 - **Evidence-bundle export**: the full evidence set exports as a signed bundle and verifies offline. The export works in the free edition; hardware-attested key custody (HSM / vTPM-bound roots) is on the commercial roadmap.
 
@@ -57,7 +57,7 @@ Groups decide *what*; rings decide *which version*.
 - **Bulk promotion**: operators review approved artifacts and bulk-promote them into a ring in one action. Every promotion is a signed event.
 - **One-step rollback**: each ring keeps one armed predecessor, and rolling back makes it the ring's version again.
 - **Maintenance windows and freezes**: a tenant default window, per-group and per-package windows, and dated freezes decide when endpoints install; a Critical or KEV-listed fix gets through within three days by default.
-- **Confirm-gated rollback proposals**: rollback proposals for bad CVE and slow-burn signals ship off; when on, the operator confirms each one.
+- **Confirm-gated rollback proposals**: rollback proposals for bad CVE, slow-burn and install-failure signals ship off; the operator confirms each one, and a standard installation cannot switch confirming on yet.
 
 ---
 

@@ -24,7 +24,7 @@ Die Aufnahme-/Ablehnungsentscheidung ist reproduzierbar und überprüfbar: Jedes
 Die Aufnahme ist kein Nebeneffekt; sie erzeugt Evidenz.
 
 - **Signiertes in-toto-Statement**: Jede attestierte Version erhält ein in-toto Statement v1 in einem DSSE-Umschlag, signiert mit ECDSA P-256 durch den eigenen Schlüssel des Deployments und zusammen mit ihren SBOMs abgelegt. Es hält fest, was das Deployment beobachtet hat; SLSA-Build-Provenance ist es nicht, weil Attestree den Installer des Herstellers nicht baut.
-- **Nativ, nicht umhüllt**: Signierung, SBOM-Erzeugung und Richtlinie sind eingebaut. Es braucht keinen externen cosign-Wrapper, kein separates SBOM-Tool und keinen Admission Controller. Ein Sigstore-Rekor-Eintrag pro Statement ist optional und standardmässig aus.
+- **Nativ, nicht umhüllt**: Signierung, SBOM-Erzeugung und Richtlinie sind eingebaut. Es braucht keinen externen cosign-Wrapper, kein separates SBOM-Tool und keinen Admission Controller.
 - **Unabhängig verifizierbar**: Ein Auditor verifiziert ein Receipt mit einem CLI-Aufruf oder einem kurzen Skript, ohne der ausrollenden Partei vertrauen zu müssen.
 - **Export von Evidenz-Bundles**: Die gesamte Evidenz lässt sich als signiertes Bundle exportieren und offline verifizieren. Der Export funktioniert in der freien Edition; hardwaregestützte Schlüsselverwahrung (HSM / vTPM-gebundene Roots) steht auf der kommerziellen Roadmap.
 
@@ -57,7 +57,7 @@ Groups bestimmen *was*; Rings bestimmen *welche Version*.
 - **Bulk-Promotion**: Operatoren prüfen freigegebene Artefakte und befördern sie in einer Aktion in einen Ring. Jede Promotion ist ein signiertes Ereignis.
 - **Rollback in einem Schritt**: Jeder Ring hält einen gesicherten Vorgänger, und ein Rollback macht ihn wieder zur Version des Rings.
 - **Wartungsfenster und Freezes**: ein Standardfenster pro Tenant, Fenster pro Group und pro Paket sowie datierte Freezes bestimmen, wann Endpunkte installieren; ein Critical- oder KEV-Fix kommt standardmässig innert drei Tagen trotzdem durch.
-- **Bestätigungspflichtige Rollback-Vorschläge**: Rollback-Vorschläge für CVE- und Slow-Burn-Signale sind standardmässig aus; eingeschaltet bestätigt der Operator jeden einzeln.
+- **Bestätigungspflichtige Rollback-Vorschläge**: Rollback-Vorschläge für CVE-, Slow-Burn- und Installationsfehler-Signale sind standardmässig aus; der Operator bestätigt jeden einzeln, und auf einer Standardinstallation lässt sich das Bestätigen noch nicht einschalten.
 
 ---
 
